@@ -4,9 +4,11 @@ My portfolio: who I am, what I offer, my projects and my skills. One page, plus 
 
 ![Home page with a 3D developer coding at his desk](docs/home-dark.webp)
 
-| Services | Projects | Light theme |
-| --- | --- | --- |
-| ![Services section](docs/services.webp) | ![Projects section](docs/projects.webp) | ![Home page in the light theme](docs/home-light.webp) |
+![Services section](docs/services.webp)
+
+![Projects section](docs/projects.webp)
+
+![Home page in the light theme](docs/home-light.webp)
 
 Built with React, TypeScript, Vite and Tailwind CSS.
 
