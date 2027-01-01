@@ -1,6 +1,7 @@
 import { Hero } from '../components/Hero'
 import { About } from '../components/About'
 import { Projects } from '../components/Projects'
+import { Skills } from '../components/Skills'
 import { useTitle } from '../lib/useTitle'
 
 export function Home() {
@@ -10,6 +11,7 @@ export function Home() {
       <Hero />
       <About />
       <Projects />
+      <Skills />
     </>
   )
 }
