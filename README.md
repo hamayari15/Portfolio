@@ -21,12 +21,13 @@ Everything shown on the site is in `src/content/`. No component needs to change.
 | --- | --- |
 | `profile.ts` | Name, role, about text, email, social links, phone, resume |
 | `projects.ts` | The projects and their pages |
+| `services.ts` | The services on offer |
 | `skills.ts` | The skill groups |
 | `experience.ts` | Jobs, internships and education |
 
-- **Experience and Education** are hidden until `experience.ts` has an entry. There is an example in the file.
-- **Resume:** put the PDF in `public/` and set `resumeUrl` in `profile.ts`. The buttons then appear.
-- **LinkedIn and phone:** set them in `profile.ts`.
+- **Experience and Education** are hidden when their list in `experience.ts` is empty.
+- **Resume:** replace the PDF in `public/`. If its name changes, update `resumeUrl` in `profile.ts`.
+- **LinkedIn:** set it in `profile.ts`.
 - **Project pictures** go in `public/projects/<project id>/`. The first one is the cover.
 - **Colours** are at the top of `src/index.css`.
 

@@ -88,7 +88,7 @@ export function Header({
         </button>
 
         <nav
-          className={`flex items-center transition-all duration-500 max-md:hidden ${scrolled ? 'gap-5' : 'gap-7'}`}
+          className={`flex items-center transition-all duration-500 max-lg:hidden ${scrolled ? 'gap-5' : 'gap-6'}`}
           aria-label="Sections"
         >
           {NAV.map((n) => (
@@ -105,14 +105,14 @@ export function Header({
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 max-md:hidden">
+          <div className="flex items-center gap-1.5 max-lg:hidden">
             <SocialLinks className={shape} />
           </div>
           {profile.resumeUrl && (
             <a
               href={profile.resumeUrl}
               download
-              className={`btn max-md:hidden ${scrolled ? '!rounded-full !py-2' : ''}`}
+              className={`btn max-lg:hidden ${scrolled ? '!rounded-full !py-2' : ''}`}
             >
               Resume
             </a>
@@ -140,7 +140,7 @@ export function Header({
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            className={`hidden size-9 cursor-pointer place-items-center border border-line bg-raised text-ink max-md:grid ${shape}`}
+            className={`hidden size-9 cursor-pointer place-items-center border border-line bg-raised text-ink max-lg:grid ${shape}`}
           >
             <Icon>
               <path d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'} />
@@ -151,7 +151,7 @@ export function Header({
 
       {menuOpen && (
         <nav
-          className="pointer-events-auto mt-2 flex w-[min(94vw,880px)] flex-col gap-1 rounded-2xl border border-line bg-raised p-2 shadow-[var(--shadow-card)] md:hidden"
+          className="pointer-events-auto mt-2 flex w-[min(94vw,880px)] flex-col gap-1 rounded-2xl border border-line bg-raised p-2 shadow-[var(--shadow-card)] lg:hidden"
           aria-label="Sections"
         >
           {NAV.map((n) => (

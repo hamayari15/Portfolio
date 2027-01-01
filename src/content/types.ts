@@ -81,6 +81,15 @@ export interface SkillGroup {
   items: string[]
 }
 
+export interface Service {
+  title: string
+  text: string
+  includes: string[]
+  stack: string[]
+  /** Id of a project that shows it. */
+  example?: string
+}
+
 export interface ExperienceEntry {
   company: string
   role: string

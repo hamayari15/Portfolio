@@ -1,5 +1,6 @@
 export * from './types'
 export { profile, stats } from './profile'
+export { services } from './services'
 export { skills } from './skills'
 export { projects } from './projects'
 export { experience, education } from './experience'
