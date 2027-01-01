@@ -1,6 +1,12 @@
 # Mohamed Ayari's portfolio
 
-A one-page portfolio with a page for each project. Dark and light themes.
+My portfolio: who I am, what I offer, my projects and my skills. One page, plus a page for each project, in dark and light themes.
+
+![Home page with a 3D developer coding at his desk](docs/home-dark.webp)
+
+| Services | Projects | Light theme |
+| --- | --- | --- |
+| ![Services section](docs/services.webp) | ![Projects section](docs/projects.webp) | ![Home page in the light theme](docs/home-light.webp) |
 
 Built with React, TypeScript, Vite and Tailwind CSS.
 
@@ -11,26 +17,12 @@ npm install
 npm run dev
 ```
 
-Other commands: `npm run build` (type check and production build in `dist/`), `npm run preview` (serve that build), `npm run lint`.
+## Change it
 
-## Change the content
+- **Text, projects, services and skills:** `src/content/`
+- **Code typed in the animation:** `src/lib/programs.ts`
+- **Project pictures:** `public/projects/<project id>/`
+- **Resume:** replace the PDF in `public/`, keeping its name
+- **Colours:** top of `src/index.css`
 
-Everything shown on the site is in `src/content/`. No component needs to change.
-
-| File | What it holds |
-| --- | --- |
-| `profile.ts` | Name, role, about text, email, social links, phone, resume |
-| `projects.ts` | The projects and their pages |
-| `services.ts` | The services on offer |
-| `skills.ts` | The skill groups |
-| `experience.ts` | Jobs, internships and education |
-
-- **Experience and Education** are hidden when their list in `experience.ts` is empty.
-- **Resume:** replace the PDF in `public/`. If its name changes, update `resumeUrl` in `profile.ts`.
-- **LinkedIn:** set it in `profile.ts`.
-- **Project pictures** go in `public/projects/<project id>/`. The first one is the cover.
-- **Colours** are at the top of `src/index.css`.
-
-## Put it online
-
-It is a single-page app, so the host must send every address to `index.html` (Vercel and Netlify have a setting for this).
+When hosting it, send every address to `index.html` so project links open directly.
