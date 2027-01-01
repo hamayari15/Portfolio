@@ -18,7 +18,7 @@ export function ProjectCover({
       src={thumbnailSrc(cover)}
       alt={cover.alt}
       loading="lazy"
-      className={`object-cover object-left-top ${className}`}
+      className={`object-contain ${className}`}
     />
   ) : (
     <span

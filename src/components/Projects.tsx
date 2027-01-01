@@ -52,9 +52,9 @@ export function Projects() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
+        <div className="mt-8 grid grid-cols-2 gap-6 max-md:grid-cols-1">
           {visible.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 3) * 0.05}>
+            <Reveal key={p.id} delay={(i % 2) * 0.05}>
               <ProjectCard project={p} />
             </Reveal>
           ))}

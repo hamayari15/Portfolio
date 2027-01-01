@@ -12,10 +12,10 @@ export function ProjectCard({ project: p }: { project: ProjectEntry }) {
       to={`/project/${p.id}`}
       className="surface group flex h-full flex-col p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[var(--shadow-card)]"
     >
-      <div className="overflow-hidden rounded-xl border border-line-soft">
+      <div className="overflow-hidden rounded-xl border border-line-soft bg-inset">
         <ProjectCover
           project={p}
-          className="aspect-[16/9] w-full transition-transform duration-500 group-hover:scale-[1.04]"
+          className="aspect-[1600/745] w-full"
         />
       </div>
 

@@ -5,6 +5,7 @@ import { thumbnailSrc } from '../lib/media'
 
 /** The first picture or video of a project, large, under its title. */
 export function HeroMedia({ item }: { item?: Media }) {
+  const [open, setOpen] = useState(false)
   if (!item) return null
   return (
     <figure className="mt-8">
@@ -19,12 +20,24 @@ export function HeroMedia({ item }: { item?: Media }) {
             className="block aspect-video w-full"
           />
         ) : (
-          <img src={item.src} alt={item.alt} className="block w-full" />
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={`Enlarge: ${item.caption ?? item.alt}`}
+            className="block w-full cursor-zoom-in"
+          >
+            <img src={item.src} alt={item.alt} className="block w-full" />
+          </button>
         )}
       </div>
       {item.caption && (
         <figcaption className="mt-2.5 text-sm text-faint">{item.caption}</figcaption>
       )}
+      <AnimatePresence>
+        {open && (
+          <Lightbox items={[item]} index={0} onClose={() => setOpen(false)} onIndex={() => {}} />
+        )}
+      </AnimatePresence>
     </figure>
   )
 }
@@ -59,7 +72,7 @@ export function MediaGallery({ media, phone }: { media: Media[]; phone?: boolean
                 src={thumbnailSrc(m)}
                 alt={m.alt}
                 loading="lazy"
-                className={`block w-full object-cover object-top ${phone ? 'aspect-[520/1060]' : ''}`}
+                className="block w-full"
               />
             </button>
             {m.caption && (
