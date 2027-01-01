@@ -9,7 +9,7 @@ export const profile: Profile = {
   role: 'Full-Stack JS Developer (MEAN\u00a0&\u00a0Next.js)',
   descriptors: ['Angular front ends', 'Express REST APIs', 'MongoDB databases'],
   tagline:
-    'I build fast, responsive web apps with MongoDB, Express.js, Angular and Node.js.',
+    'I build web apps that are fast, easy to use and look good on any screen.',
   about: [
     'I’m a MEAN stack developer from Ariana, Tunisia. I work on both sides of an app: designing the API and the data behind it, then building the Angular interface people actually use.',
     'I enjoy turning ideas into clean, working products, and I’m happiest on projects that push me to learn something new.',
