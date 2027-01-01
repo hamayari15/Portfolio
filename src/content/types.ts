@@ -75,7 +75,7 @@ export interface ProjectEntry {
 
 export interface SkillGroup {
   label: string
-  icon: 'frontend' | 'backend' | 'database' | 'tools'
+  icon: 'languages' | 'frontend' | 'backend' | 'database' | 'tools' | 'hosting'
   items: string[]
 }
 

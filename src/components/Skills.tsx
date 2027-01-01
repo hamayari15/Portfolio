@@ -7,6 +7,10 @@ import { SectionHeader } from './SectionHeader'
 import { TechChip } from './TechChip'
 
 const GROUP_ICON: Record<SkillGroup['icon'], ReactNode> = {
+  languages: <path d="M5 5h14M12 5v14M9 19h6M5 5v3M19 5v3" />,
+  hosting: (
+    <path d="M17.5 19h-11a4.5 4.5 0 1 1 .7-8.9A6 6 0 0 1 19 12.5a3.3 3.3 0 0 1-1.5 6.5z" />
+  ),
   frontend: <path d="M8 6L3 12l5 6M16 6l5 6-5 6" />,
   backend: (
     <>
@@ -37,9 +41,9 @@ export function Skills() {
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-2 gap-5 max-md:grid-cols-1">
+        <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
           {skills.map((g, i) => (
-            <Reveal key={g.label} delay={(i % 2) * 0.06}>
+            <Reveal key={g.label} delay={(i % 3) * 0.06}>
               <div className="surface h-full p-6 max-sm:p-5">
                 <div className="flex items-center gap-3">
                   <span className="grid size-10 place-items-center rounded-xl bg-inset text-accent">
