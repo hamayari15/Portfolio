@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'motion/react'
-import { useLocation, useNavigationType } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { applyTheme, getInitialTheme } from './lib/theme'
 import type { Theme } from './lib/theme'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { ScrollToTop } from './components/ScrollToTop'
+import { Home } from './pages/Home'
 
 /**
  * New pages open at the top; going *back* (browser back / the in-page Back
@@ -78,7 +79,11 @@ export default function App() {
         </a>
         <ScrollManager />
         <Header theme={theme} onToggleTheme={toggleTheme} />
-        <main className="flex-1" />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+          </Routes>
+        </main>
         <Footer />
         <ScrollToTop />
       </div>
