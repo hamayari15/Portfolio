@@ -5,7 +5,7 @@ import { skills } from './skills'
 export const profile: Profile = {
   name: 'Mohamed Ayari',
   initials: 'MA',
-  role: 'MEAN Stack & Next.js Developer',
+  role: 'Full-Stack Web Developer',
   descriptors: ['Angular front ends', 'Express REST APIs', 'MongoDB databases'],
   tagline:
     'I build fast, responsive web apps with MongoDB, Express.js, Angular and Node.js.',
