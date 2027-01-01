@@ -16,11 +16,16 @@ export function Services() {
           />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
+        <div className="mt-10 grid gap-5 lg:grid-cols-6">
           {services.map((s, i) => {
             const example = projects.find((p) => p.id === s.example)
             return (
-              <Reveal key={s.title} delay={i * 0.06}>
+              <Reveal
+                key={s.title}
+                delay={(i % 3) * 0.06}
+                // three cards on the first row, two wider ones on the second
+                className={i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}
+              >
                 <div className="surface flex h-full flex-col p-6 max-sm:p-5">
                   <h3 className="text-2xl font-semibold text-ink">{s.title}</h3>
                   <p className="mt-3 text-muted">{s.text}</p>
