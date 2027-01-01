@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { profile, stats } from '../content'
 import { scrollToSection } from '../lib/sections'
+import { CodingScene } from './CodingScene'
 import { Icon } from './Icon'
-import { StackScene } from './StackScene'
 
 const DESCRIPTORS = profile.descriptors
 
@@ -149,7 +149,7 @@ export function Hero() {
         )}
       </div>
 
-      <StackScene />
+      <CodingScene />
     </section>
   )
 }

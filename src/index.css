@@ -23,11 +23,9 @@
   --accent-soft: rgba(249, 115, 22, 0.16);
   --ok: #4ade80;
   --danger: #f87171;
-  --plate: #2b2621;
-  --plate-left: #1d1a17;
-  --plate-right: #15120f;
-  --plate-on-left: #c2540a;
-  --plate-on-right: #9a4107;
+  --floor: #2b2621;
+  --floor-left: #1d1a17;
+  --floor-right: #15120f;
   --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.5);
 }
 
@@ -48,11 +46,9 @@
   --accent-soft: rgba(204, 66, 11, 0.1);
   --ok: #15803d;
   --danger: #b91c1c;
-  --plate: #e4e2df;
-  --plate-left: #c9c6c1;
-  --plate-right: #b3afa9;
-  --plate-on-left: #a33509;
-  --plate-on-right: #832a06;
+  --floor: #e4e2df;
+  --floor-left: #c9c6c1;
+  --floor-right: #b3afa9;
   --shadow-card: 0 18px 44px rgba(28, 25, 23, 0.12);
 }
 
@@ -145,6 +141,13 @@
     50% {
       opacity: 0;
     }
+  }
+}
+
+/* The developer's hands on the keyboard (components/DevDesk.tsx) */
+@keyframes tap {
+  50% {
+    transform: translateY(-2.5px);
   }
 }
 

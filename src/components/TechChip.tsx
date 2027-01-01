@@ -97,19 +97,10 @@ function monogram(name: string): string {
 }
 
 /** Icon (or graceful monogram placeholder) for a technology name. */
-export function TechIcon({
-  name,
-  size = 16,
-  color,
-}: {
-  name: string
-  size?: number
-  /** Replaces the brand colour. */
-  color?: string
-}) {
+export function TechIcon({ name, size = 16 }: { name: string; size?: number }) {
   const entry = TECH[name]
   if (entry?.Icon) {
-    return <entry.Icon size={size} color={color ?? entry.color} aria-hidden="true" />
+    return <entry.Icon size={size} color={entry.color} aria-hidden="true" />
   }
   return (
     <span
