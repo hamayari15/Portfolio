@@ -7,6 +7,8 @@ import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { ScrollToTop } from './components/ScrollToTop'
 import { Home } from './pages/Home'
+import { ProjectDetail } from './pages/ProjectDetail'
+import { NotFound } from './pages/NotFound'
 
 /**
  * New pages open at the top; going *back* (browser back / the in-page Back
@@ -82,6 +84,8 @@ export default function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/project/:id" element={<ProjectDetail />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
