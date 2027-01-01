@@ -1,4 +1,5 @@
 import { Hero } from '../components/Hero'
+import { About } from '../components/About'
 import { useTitle } from '../lib/useTitle'
 
 export function Home() {
@@ -6,6 +7,7 @@ export function Home() {
   return (
     <>
       <Hero />
+      <About />
     </>
   )
 }
