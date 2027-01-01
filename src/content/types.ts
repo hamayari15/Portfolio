@@ -29,6 +29,8 @@ export interface Profile {
   about: string[]
   /** Shown with a green dot in the hero. Remove it to hide the line. */
   availability?: string
+  /** Spoken languages, shown in the About section. */
+  languages: { name: string; level: string }[]
   location: string
   email: string
   phone?: string

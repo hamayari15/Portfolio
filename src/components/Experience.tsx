@@ -34,11 +34,13 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {x.stack.map((s) => (
-                    <TechChip key={s} name={s} />
-                  ))}
-                </div>
+                {x.stack.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {x.stack.map((s) => (
+                      <TechChip key={s} name={s} />
+                    ))}
+                  </div>
+                )}
               </div>
             ),
           }))}

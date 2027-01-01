@@ -56,8 +56,8 @@ export const projects: ProjectEntry[] = [
     name: 'LearniFy',
     tagline:
       'A training management platform: participants register for training sessions, and administrators run everything from a full back office.',
-    context: 'Solo project',
-    period: '2026',
+    context: 'End-of-studies internship project at CNI',
+    period: '2024–2026',
     domain: 'fullstack',
     featured: true,
     description: [
@@ -172,7 +172,7 @@ export const projects: ProjectEntry[] = [
       'Load more articles with one click.',
     ],
     links: [repo('Ajax-Example')],
-    stack: ['JavaScript', 'Bootstrap', 'HTML5'],
+    stack: ['JavaScript', 'AJAX', 'Bootstrap', 'HTML5'],
   },
   {
     id: 'memory-game',

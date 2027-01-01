@@ -5,8 +5,8 @@ import { skills } from './skills'
 export const profile: Profile = {
   name: 'Mohamed Ayari',
   initials: 'MA',
-  role: 'MEAN Stack Web Developer',
-  descriptors: ['Angular front ends', 'Express REST APIs', 'MongoDB data models'],
+  role: 'MEAN Stack & Next.js Developer',
+  descriptors: ['Angular front ends', 'Express REST APIs', 'MongoDB databases'],
   tagline:
     'I build fast, responsive web apps with MongoDB, Express.js, Angular and Node.js.',
   about: [
@@ -14,18 +14,23 @@ export const profile: Profile = {
     'I enjoy turning ideas into clean, working products, and I’m happiest on projects that push me to learn something new.',
   ],
   availability: 'Open to collaborating on new projects',
+  languages: [
+    { name: 'Arabic', level: 'native' },
+    { name: 'English', level: 'advanced' },
+    { name: 'French', level: 'intermediate' },
+  ],
   location: 'Ariana, Tunisia',
   email: 'mohamed.ayarii1507@gmail.com',
+  phone: '+216 95 813 033',
   github: { label: '@hamayari15', url: 'https://github.com/hamayari15' },
   facebook: { label: 'hamaayari15', url: 'https://www.facebook.com/hamaayari15' },
   instagram: {
     label: '@mohamedayarii15',
     url: 'https://www.instagram.com/mohamedayarii15',
   },
+  resumeUrl: '/Mohamed%20Ayari.pdf',
   // To add later:
   // linkedin: { label: '/in/...', url: 'https://www.linkedin.com/in/...' },
-  // phone: '+216 ...',
-  // resumeUrl: '/resume.pdf', (put the file in public/)
 }
 
 /** Counted from the content, so they stay true as projects and skills are added. */

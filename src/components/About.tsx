@@ -30,6 +30,16 @@ export function About() {
                 {text}
               </p>
             ))}
+            <p className="text-lg leading-relaxed text-muted max-sm:text-base">
+              I speak{' '}
+              {profile.languages.map((l, i) => (
+                <span key={l.name}>
+                  {i > 0 && (i === profile.languages.length - 1 ? ' and ' : ', ')}
+                  <strong className="font-semibold text-ink">{l.name}</strong> ({l.level})
+                </span>
+              ))}
+              .
+            </p>
           </Reveal>
 
           <Reveal delay={0.1}>
