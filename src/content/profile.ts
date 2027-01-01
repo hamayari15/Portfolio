@@ -5,7 +5,8 @@ import { skills } from './skills'
 export const profile: Profile = {
   name: 'Mohamed Ayari',
   initials: 'MA',
-  role: 'Full-Stack Web Developer',
+  // \u00a0 is a space that never breaks, so the brackets stay on one line
+  role: 'Full-Stack JS Developer (MEAN\u00a0&\u00a0Next.js)',
   descriptors: ['Angular front ends', 'Express REST APIs', 'MongoDB databases'],
   tagline:
     'I build fast, responsive web apps with MongoDB, Express.js, Angular and Node.js.',
