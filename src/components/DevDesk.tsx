@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
 import { points, uprightFace } from '../lib/iso'
+import { INK, PROGRAMS, WORD, type Line } from '../lib/programs'
 
 /** Colours of a solid: top, left side, right side. */
 type Shades = [string, string, string]
@@ -37,84 +37,54 @@ function Box({
   )
 }
 
-const INK = '#f1ebe4'
-const WORD = '#fb923c'
-const TEXT = '#8fd694'
+const length = (lines: Line[]) => lines.flat().reduce((n, [text]) => n + text.length, 0)
+const KEY_MS = 42
+/** How long the finished code stays before the next language. */
+const HOLD_MS = 1600
 
-type Program = [text: string, colour: string][][]
-
-/** What he types, as [text, colour] pieces line by line. One program per project. */
-const PROGRAMS: Program[] = [
-  [
-    [['moveTask', INK], ['(task, column) {', INK]],
-    [['  task.status = ', INK], ['column.id', INK]],
-    [['  this', WORD], ['.tasks.save(task)', INK]],
-    [['    .then(() => ', INK], ['this', WORD], ['.refresh())', INK]],
-    [['    .catch(() => ', INK], ["'Not saved'", TEXT], [')', INK]],
-    [['}', INK]],
-  ],
-  [
-    [['async ', WORD], ['register(person, course) {', INK]],
-    [['  if ', WORD], ['(course.isFull) {', INK]],
-    [['    return ', WORD], ["'No seats left'", TEXT]],
-    [['  }', INK]],
-    [['  await ', WORD], ['course.add(person)', INK]],
-    [['}', INK]],
-  ],
-  [
-    [['const ', WORD], ['speak = ', INK], ['async ', WORD], ['(lang) => {', INK]],
-    [['  const ', WORD], ['words = ', INK], ['await ', WORD], ['load(lang)', INK]],
-    [['  page.translate(words)', INK]],
-    [['  remember(', INK], ["'language'", TEXT], [', lang)', INK]],
-    [['}', INK]],
-    [['speak(', INK], ["'fr'", TEXT], [')', INK]],
-  ],
-]
-
-const length = (lines: Program) => lines.flat().reduce((n, [text]) => n + text.length, 0)
-const KEY_MS = 34
-
-/** Types a program letter by letter, then calls `onTyped` after a short pause. */
+/** Types a program letter by letter, then calls `onTyped`. `full` shows it finished. */
 function Code({
-  program,
+  lines,
   typing,
+  full,
   onTyped,
 }: {
-  program: Program
+  lines: Line[]
   typing: boolean
+  full: boolean
   onTyped: () => void
 }) {
-  const [typed, setTyped] = useState(0)
-  const total = length(program)
+  const total = length(lines)
+  const [typed, setTyped] = useState(full ? total : 0)
 
   useEffect(() => {
     if (!typing) return
     const timer = window.setTimeout(
       () => (typed < total ? setTyped(typed + 1) : onTyped()),
-      typed < total ? KEY_MS : 700,
+      typed < total ? KEY_MS : HOLD_MS,
     )
     return () => window.clearTimeout(timer)
   }, [typing, typed, total, onTyped])
 
-  return program.map((line, row) => {
-    let left = typed - length(program.slice(0, row))
+  return lines.map((line, row) => {
+    let left = typed - length(lines.slice(0, row))
     return (
       <text
         key={row}
         x={8}
-        y={17 + row * 14}
+        y={28 + row * 13}
         fontSize={10.5}
         fontFamily="var(--font-mono)"
         xmlSpace="preserve"
       >
         {line.map(([text, colour], i) => {
           const shown = text.slice(0, Math.max(0, left))
-          const here = left > 0 && left <= text.length && typed < total
+          const here = left > 0 && left <= text.length
           left -= text.length
           return (
             <tspan key={i} fill={colour}>
               {shown}
-              {here && <tspan fill={WORD}>▏</tspan>}
+              {here && !full && <tspan fill={WORD}>▏</tspan>}
             </tspan>
           )
         })}
@@ -139,22 +109,23 @@ function Arm({ x, typing, delay }: { x: number; typing: boolean; delay: string }
 }
 
 /**
- * The developer at his desk, seen from behind. He types while `typing`; the
- * monitor shows his code, or `picture` once the page has arrived.
+ * The developer at his desk, seen from behind, with his code on the monitor.
  * Drawn back to front, so nearer solids cover the ones behind them.
  */
 export function DevDesk({
   program,
   typing,
+  full,
   onTyped,
-  picture,
 }: {
-  /** Which program he types. */
+  /** Index in PROGRAMS. */
   program: number
   typing: boolean
+  /** Show the finished code, without typing it. */
+  full: boolean
   onTyped: () => void
-  picture?: { id: string; src: string }
 }) {
+  const { file, lines } = PROGRAMS[program]
   return (
     <>
       {/* desk */}
@@ -170,29 +141,13 @@ export function DevDesk({
       <Box at={[79, 28, 62]} size={[SCREEN.w + 8, 6, SCREEN.h + 8]} shades={BLACK} />
       <g transform={uprightFace(83, 34, 62 + SCREEN.h + 4)}>
         <rect width={SCREEN.w} height={SCREEN.h} fill="#0c0b0a" />
-        {!picture && (
-          <Code
-            key={program}
-            program={PROGRAMS[program % PROGRAMS.length]}
-            typing={typing}
-            onTyped={onTyped}
-          />
-        )}
-        <AnimatePresence initial={false}>
-          {picture && (
-            <motion.image
-              key={picture.id}
-              href={picture.src}
-              width={SCREEN.w}
-              height={SCREEN.h}
-              preserveAspectRatio="none"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-            />
-          )}
-        </AnimatePresence>
+        <rect width={SCREEN.w} height={14} fill="#211e1b" />
+        <rect width={file.length * 5.4 + 16} height={14} fill="#0c0b0a" />
+        <rect width={file.length * 5.4 + 16} height={1.5} fill={WORD} />
+        <text x={8} y={10.5} fontSize={9} fontFamily="var(--font-mono)" fill={INK}>
+          {file}
+        </text>
+        <Code key={file} lines={lines} typing={typing} full={full} onTyped={onTyped} />
       </g>
 
       {/* keyboard, mouse, mug */}

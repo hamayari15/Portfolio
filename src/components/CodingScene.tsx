@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'motion/react'
-import { Link } from 'react-router-dom'
-import { profile, projects } from '../content'
+import { profile } from '../content'
 import { COS, SIN, TOP_FACE, points } from '../lib/iso'
+import { PROGRAMS } from '../lib/programs'
 import { DevDesk } from './DevDesk'
 import { Icon } from './Icon'
-
-const APPS = projects.filter((p) => p.featured && p.media?.length)
-const SHOW_MS = 3800
 
 // The floor he works on: width, depth, thickness.
 const W = 380
@@ -17,42 +14,17 @@ const T = 18
 const ABOVE = 116
 
 /**
- * The hero animation: a developer at his desk. He types some code, one of his
- * featured projects appears on the monitor, and he starts on the next one. It
- * stops when paused, when it is out of view, and for visitors who asked for
- * reduced motion.
+ * The hero animation: a developer at his desk, coding in one language after
+ * another. It stops when paused, when it is out of view, and for visitors who
+ * asked for reduced motion.
  */
 export function CodingScene() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref)
-  const still = useReducedMotion()
+  const still = Boolean(useReducedMotion())
   const [paused, setPaused] = useState(false)
-  // Without motion the first project is simply on the monitor.
-  const [{ app, done }, setState] = useState({ app: 0, done: Boolean(still) })
-  const running = inView && !paused && !still
-
-  useEffect(() => {
-    if (!running || !done) return
-    const timer = window.setTimeout(
-      () => setState((s) => ({ app: (s.app + 1) % APPS.length, done: false })),
-      SHOW_MS,
-    )
-    return () => window.clearTimeout(timer)
-  }, [running, done])
-
-  const project = APPS[app]
-  const cover = project?.media?.[0]
-  if (!cover) return null
-
-  const desk = (
-    <DevDesk
-      key="desk"
-      program={app}
-      typing={running && !done}
-      onTyped={() => setState((s) => ({ ...s, done: true }))}
-      picture={done ? { id: project.id, src: cover.src } : undefined}
-    />
-  )
+  const [program, setProgram] = useState(0)
+  const next = useCallback(() => setProgram((p) => (p + 1) % PROGRAMS.length), [])
 
   return (
     <motion.div
@@ -65,8 +37,8 @@ export function CodingScene() {
       <svg
         viewBox={`${-D * COS - 4} ${-ABOVE} ${(W + D) * COS + 8} ${(W + D) * SIN + T + ABOVE + 4}`}
         className="block h-auto max-h-[70svh] w-full"
-        role="group"
-        aria-label="A developer seen from behind, coding at his desk"
+        role="img"
+        aria-label={`A developer seen from behind, coding at his desk in ${PROGRAMS.map((p) => p.language).join(', ')}`}
       >
         <polygon points={points([0, D, 0], [W, D, 0], [W, D, -T], [0, D, -T])} fill="var(--floor-left)" />
         <polygon points={points([W, 0, 0], [W, D, 0], [W, D, -T], [W, 0, -T])} fill="var(--floor-right)" />
@@ -74,13 +46,12 @@ export function CodingScene() {
           <rect width={W} height={D} fill="var(--floor)" />
           <rect x={110} y={46} width={160} height={118} rx={10} fill="var(--accent-soft)" />
         </g>
-        {done ? (
-          <Link to={`/project/${project.id}`} aria-label={`Open the ${project.name} project page`}>
-            {desk}
-          </Link>
-        ) : (
-          desk
-        )}
+        <DevDesk
+          program={program}
+          typing={inView && !paused && !still}
+          full={still}
+          onTyped={next}
+        />
       </svg>
 
       <div className="mt-4 flex min-h-11 items-center justify-center gap-2">
@@ -97,16 +68,7 @@ export function CodingScene() {
           </button>
         )}
         <p className="w-[15rem] text-ink">
-          {done ? (
-            <Link
-              to={`/project/${project.id}`}
-              className="font-medium text-accent underline-offset-4 hover:underline"
-            >
-              See {project.name}
-            </Link>
-          ) : (
-            `${profile.name.split(' ')[0]} is coding`
-          )}
+          {profile.name.split(' ')[0]} is coding in {PROGRAMS[program].language}
         </p>
       </div>
     </motion.div>
